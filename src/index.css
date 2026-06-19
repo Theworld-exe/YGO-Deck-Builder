@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cyber-bg: #050505;
+  --color-cyber-panel: #0a0a0c;
+  --color-cyber-yellow: #fcee0a;
+  --color-cyber-cyan: #00f0ff;
+  --color-cyber-pink: #ff003c;
+  --color-cyber-red: #ff2a2a;
+  --color-cyber-dark: #121212;
+  --color-cyber-border: #2a2a2a;
+  --font-sans: 'Rajdhani', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  @apply bg-cyber-bg text-cyber-cyan overflow-hidden font-sans uppercase tracking-widest;
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cyber-bg);
+  border-left: 1px solid var(--color-cyber-border);
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-cyber-yellow;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-cyber-cyan;
+}
+
+/* Cyberpunk Panel Styles */
+.cyber-panel {
+  @apply bg-cyber-panel border-2 border-cyber-border relative;
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+}
+
+.cyber-panel::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 20px; height: 20px;
+  background-color: var(--color-cyber-yellow);
+  clip-path: polygon(100% 0, 0 0, 100% 100%);
+  opacity: 0.5;
+}
+
+.cyber-input {
+  @apply bg-cyber-dark border border-cyber-yellow/30 text-cyber-yellow px-4 py-2 font-mono focus:outline-none focus:border-cyber-cyan focus:bg-cyber-yellow/10 transition-colors w-full;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+
+.cyber-btn {
+  @apply bg-cyber-yellow text-black px-6 py-2 font-bold font-mono tracking-widest hover:bg-cyber-cyan transition-colors relative shadow-[0_0_15px_rgba(252,238,10,0.3)];
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+
+.cyber-badge {
+  @apply bg-cyber-yellow text-black px-2 py-0.5 font-bold font-mono text-[10px] tracking-widest;
+  clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 5px 100%, 0 calc(100% - 5px));
+}
+
+.scrollbar-stable {
+  scrollbar-gutter: stable;
+}
