@@ -31,7 +31,7 @@ Follow these steps to run the application locally:
 ### 2. Clone and Install
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/ygo-deck-builder.git
+git clone https://github.com/Theworld-exe/ygo-deck-builder.git
 cd ygo-deck-builder
 
 # Install dependencies

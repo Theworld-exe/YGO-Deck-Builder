@@ -6,7 +6,7 @@
   "author": "YGO Deck Builder Contributors",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/username/ygo-deck-builder.git"
+    "url": "git+https://github.com/Theworld-exe/ygo-deck-builder.git"
   },
   "type": "module",
   "main": "electron/main.cjs",
